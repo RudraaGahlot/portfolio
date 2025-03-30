@@ -2,7 +2,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Mail, LinkedinIcon, GithubIcon, MapPin, Phone } from 'lucide-react';
+import { Mail, LinkedinIcon, GithubIcon, MapPin, Phone, CodeIcon, Code2Icon } from 'lucide-react';
 
 const Contact: React.FC = () => {
   return (
@@ -89,8 +89,23 @@ const Contact: React.FC = () => {
                     </a>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3">
+                  <Code2Icon className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h3 className="font-medium">Leetcode</h3>
+                    <a 
+                      href="https://leetcode.com/u/rudragahlot/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      View Leetcode Profile
+                    </a>
+                  </div>
+                </div>
                 
-                <div className="pt-4">
+                <div className="pt-4 ">
                   <p className="text-sm text-muted-foreground">
                     Feel free to reach out for collaborations, job opportunities, or just to say hello!
                   </p>

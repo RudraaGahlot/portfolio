@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
   };
 
   const downloadResume = () => {
-    window.open('/resume.pdf', '_blank');
+    window.open('/Rudra(resume).pdf', '_blank');
   };
 
   return (
@@ -87,6 +87,15 @@ const Hero: React.FC = () => {
                   className="hover:text-primary transition-colors"
                 >
                   GitHub
+                </a>
+                <span>•</span>
+                <a 
+                  href="https://leetcode.com/u/rudragahlot/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  Leetcode
                 </a>
               </div>
             </div>

@@ -60,7 +60,7 @@ const Navbar: React.FC = () => {
 
   const handleResumeClick = () => {
     // Link to the resume file
-    window.open('/resume.pdf', '_blank');
+    window.open('/Rudra(resume).pdf', '_blank');
     setIsMobileMenuOpen(false);
   };
 
