@@ -7,7 +7,7 @@ export const profile = {
   email: 'rudragahlot111@gmail.com',
   phone: '+91-9310762170',
   phoneHref: 'tel:+919310762170',
-  resumeUrl: '/Rudra(resume).pdf',
+  resumeUrl: '/Rudra%20Gahlot.pdf',
   summary:
     'AI Product Builder with experience in Generative AI and full-stack development, focused on building AI-powered solutions for real-world user problems — orchestrating AI agents to write code while leading planning, code review, and testing.',
   links: {
