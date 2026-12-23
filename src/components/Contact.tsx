@@ -1,119 +1,121 @@
-
-import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Mail, LinkedinIcon, GithubIcon, MapPin, Phone, CodeIcon, Code2Icon } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { profile } from '@/data/projects';
 
 const Contact: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
   return (
-    <section id="contact" className="py-20 relative">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <Badge variant="outline" className="mb-4">
-            Contact
-          </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 scroll-animate opacity-0">
-            Get In Touch
-          </h2>
-          <p className="text-muted-foreground text-lg scroll-animate opacity-0">
-            Interested in working together? Feel free to reach out through any of these channels.
-          </p>
-        </div>
+    <section id="contact" className="border-t border-border py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end md:gap-8"
+        >
+          <div className="space-y-5 md:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Contact
+            </p>
+            <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-5xl">
+              Let&apos;s build something useful.
+            </h2>
+            <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Open to AI Product Builder, Full-Stack Software Engineer, and Backend roles. Reach out directly if you&apos;re building AI-powered products and need someone who ships end to end.
+            </p>
 
-        <Card className="max-w-4xl mx-auto border bg-card/50 backdrop-blur-sm scroll-animate opacity-0">
-          <CardContent className="p-6 md:p-8">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">Email</h3>
-                    <a 
-                      href="mailto:rudragahlot11@gmail.com" 
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      rudragahlot11@gmail.com
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">Phone</h3>
-                    <a 
-                      href="tel:+919310762170" 
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      +91 9310762170
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">Location</h3>
-                    <p className="text-muted-foreground">New Delhi, India</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <LinkedinIcon className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">LinkedIn</h3>
-                    <a 
-                      href="https://www.linkedin.com/in/rudragahlot/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      Connect on LinkedIn
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <GithubIcon className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">GitHub</h3>
-                    <a 
-                      href="https://github.com/RudraaGahlot" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      View GitHub Profile
-                    </a>
-                  </div>
-                </div>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
+              >
+                <Mail className="h-4 w-4" />
+                Send an email
+              </a>
 
-                <div className="flex items-start gap-3">
-                  <Code2Icon className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-medium">Leetcode</h3>
-                    <a 
-                      href="https://leetcode.com/u/rudragahlot/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      View Leetcode Profile
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="pt-4 ">
-                  <p className="text-sm text-muted-foreground">
-                    Feel free to reach out for collaborations, job opportunities, or just to say hello!
-                  </p>
-                </div>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-4 font-mono text-xs text-foreground transition-colors hover:bg-accent sm:w-auto"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    Copied to clipboard
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <span className="truncate">{profile.email}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-2 md:col-span-5 md:grid-cols-1 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Direct
+              </p>
+              <a
+                href={profile.phoneHref}
+                className="mt-1.5 inline-block text-sm text-foreground transition-colors hover:text-muted-foreground"
+              >
+                {profile.phone}
+              </a>
+              <p className="mt-0.5 text-sm text-muted-foreground">{profile.location}</p>
+            </div>
+
+            <div>
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Profiles
+              </p>
+              <div className="flex flex-col space-y-1.5 text-sm">
+                <a
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 py-0.5 text-foreground transition-colors hover:text-muted-foreground"
+                >
+                  LinkedIn
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+                </a>
+                <a
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 py-0.5 text-foreground transition-colors hover:text-muted-foreground"
+                >
+                  GitHub
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+                </a>
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 py-0.5 text-foreground transition-colors hover:text-muted-foreground"
+                >
+                  Resume (PDF)
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+                </a>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

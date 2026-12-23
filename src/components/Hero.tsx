@@ -1,109 +1,167 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { profile } from '@/data/projects';
 
-import React, { useEffect, useRef } from 'react';
-import { ArrowDown, Download, FileText } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+const snapshotItems = [
+  {
+    value: 'Experience',
+    label: 'PearSystem Intern',
+    detail: 'Oct – Dec 2025 · Auth, chat & bookings',
+  },
+  {
+    value: '03',
+    label: 'Shipped AI products',
+    detail: 'Elev-AI, FinTrack & AI Interview Mocker',
+  },
+  {
+    value: 'Workflow',
+    label: 'AI Agent Orchestration',
+    detail: 'Planning, testing & code review',
+  },
+  {
+    value: 'MCA · 2027',
+    label: 'Manipal Univ. Jaipur',
+    detail: 'BCA, GGSIPU (2021 – 2024)',
+  },
+];
 
 const Hero: React.FC = () => {
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  
-  useEffect(() => {
-    // Add staggered animation to the title
-    const titleElement = titleRef.current;
-    if (titleElement) {
-      const words = titleElement.innerText.split(' ');
-      titleElement.innerHTML = words
-        .map((word) => `<span class="inline-block overflow-hidden"><span class="inline-block animate-text-reveal animate-fill-both">${word}</span></span>`)
-        .join(' ');
-      
-      // Add staggered delay to each word
-      const spans = titleElement.querySelectorAll('span > span');
-      spans.forEach((span, i) => {
-        (span as HTMLElement).style.animationDelay = `${i * 120}ms`;
-      });
-    }
-  }, []);
+  const [copied, setCopied] = useState(false);
 
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
   };
 
-  const downloadResume = () => {
-    window.open('/Rudra(resume).pdf', '_blank');
+  const scrollToWork = () => {
+    const el = document.getElementById('work');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-16 pb-24 overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="space-y-4 text-center md:text-left">
-            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none animate-fade-in">
-              Software Developer
-            </div>
-            
-            <h1 
-              ref={titleRef}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter"
-            >
-              I'm Rudra Gahlot, a developer based in India
-            </h1>
-            
-            <p className="text-muted-foreground text-lg md:text-xl max-w-3xl mx-auto md:mx-0 animate-fade-in animate-delay-2">
-              My interest lies around Gen AI & web development. Specialized in building full-stack applications. I'm passionate about solving real-world problems with code.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4 animate-fade-in animate-delay-3">
-              <Button onClick={scrollToProjects} size="lg" className="group">
-                View My Work
-                <ArrowDown className="ml-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-200" />
-              </Button>
-              
-              <Button onClick={downloadResume} variant="outline" size="lg" className="group">
-                <FileText className="mr-2 h-4 w-4" />
-                Download CV
-                <Download className="ml-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-200" />
-              </Button>
-              
-              <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                <a 
-                  href="mailto:rudragahlot11@gmail.com" 
-                  className="hover:text-primary transition-colors"
-                >
-                  rudragahlot11@gmail.com
-                </a>
-                <span>•</span>
-                <a 
-                  href="https://linkedin.com/in/rudragahlot" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
-                >
-                  LinkedIn
-                </a>
-                <span>•</span>
-                <a 
-                  href="https://github.com/RudraaGahlot" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
-                >
-                  GitHub
-                </a>
-                <span>•</span>
-                <a 
-                  href="https://leetcode.com/u/rudragahlot/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors"
-                >
-                  Leetcode
-                </a>
-              </div>
-            </div>
+    <section id="home" className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl"
+        >
+          {/* Availability Eyebrow */}
+          <div className="mb-6 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 font-mono text-[11px] text-muted-foreground sm:mb-8 sm:gap-2.5 sm:px-3.5 sm:text-xs">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            <span>{profile.availability}</span>
+            <span className="hidden sm:inline text-border">·</span>
+            <span className="hidden sm:inline">{profile.location}</span>
           </div>
-        </div>
+
+          {/* Headline */}
+          <h1 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[62px] lg:leading-[1.06]">
+            Building AI products from zero to shipped.
+          </h1>
+
+          {/* Subtitle / Role & Summary */}
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground sm:text-xs">
+            {profile.subtitle}
+          </p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:mt-5 sm:text-base lg:text-[17px]">
+            I&apos;m <span className="font-medium text-foreground">{profile.name}</span> —{' '}
+            {profile.summary.charAt(0).toLowerCase() + profile.summary.slice(1)}
+          </p>
+
+          {/* Actions */}
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+            <button
+              type="button"
+              onClick={scrollToWork}
+              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:w-auto"
+            >
+              View selected work
+              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+            </button>
+
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-md border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent sm:w-auto"
+            >
+              Resume
+              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:w-auto sm:justify-start"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span className="font-mono text-xs text-foreground">Copied email</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 shrink-0" />
+                  <span className="font-mono text-xs truncate">{profile.email}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Quiet social links */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted-foreground sm:mt-7">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 py-1 transition-colors hover:text-foreground"
+            >
+              GitHub
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 py-1 transition-colors hover:text-foreground"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Responsive Snapshot Strip: 1 col mobile, 2x2 tablet, 4 col desktop */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 grid grid-cols-1 gap-5 border-t border-border pt-7 sm:mt-16 sm:grid-cols-2 sm:gap-6 sm:pt-8 lg:mt-20 lg:grid-cols-4 lg:gap-8"
+        >
+          {snapshotItems.map((item) => (
+            <div key={item.label} className="space-y-1">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                {item.value}
+              </div>
+              <div className="text-sm font-medium text-foreground">{item.label}</div>
+              <div className="text-[13px] leading-snug text-muted-foreground">{item.detail}</div>
+            </div>
+          ))}
+        </motion.div>
       </div>
-      
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
     </section>
   );
 };

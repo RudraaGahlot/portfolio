@@ -1,245 +1,226 @@
-
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import Layout from '@/components/Layout';
-import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  fullDescription: string;
-  tags: string[];
-  image: string;
-  features: string[];
-  technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-}
-
-const projectsData: Project[] = [
-  {
-    id: 'nirmanai',
-    title: 'NirmanAI (SaaS AI Platform)',
-    description: 'A full-stack SaaS platform with integrated AI-driven tools for image, video, music, and code generation.',
-    fullDescription: 'NirmanAI is a comprehensive SaaS AI platform that integrates various AI-driven tools for content creation. The platform features a subscription-based model with Stripe integration, allowing users to access premium AI features through a user-friendly interface.',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Prisma', 'Stripe'],
-    image: 'https://images.unsplash.com/photo-1655635643566-3363d66977fc?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
-    features: [
-      'Built a full-stack SaaS platform with integrated AI-driven tools for image, video, music, and code generation',
-      'Implemented authentication with Clerk, allowing user sign-in using email and Google accounts',
-      'Integrated Stripe for payment gateway, offering free trials and upgrade plans'
-    ],
-    technologies: [
-      'Next.js, React, TypeScript, Tailwind CSS',
-      'MySQL, Prisma, Stripe',
-      'Clerk Authentication',
-      'OpenAI API, Replicate API'
-    ],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com'
-  },
-  {
-    id: 'prepnest',
-    title: 'PrepNest (AI-Mocker-Interview)',
-    description: 'An AI-powered interview preparation platform that helps users prepare for various roles with mock interviews.',
-    fullDescription: 'PrepNest is an AI-powered interview preparation platform designed to help users prepare for various professional roles through realistic mock interviews. The platform provides personalized feedback and improvement suggestions based on user performance.',
-    tags: ['React', 'JavaScript', 'Tailwind CSS', 'MySQL', 'Prisma', 'Stripe', 'Clerk', 'Gen AI'],
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
-    features: [
-      'Engineered a mock interview system using React to help users prepare for various roles',
-      'Implemented feedback mechanisms for improvement based on mock interviews',
-      'Integrated Clerk for secure authentication and Stripe for payment processing'
-    ],
-    technologies: [
-      'React, JavaScript, Tailwind CSS',
-      'MySQL, Prisma, Stripe',
-      'Clerk Authentication',
-      'OpenAI API'
-    ],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com'
-  },
-  {
-    id: 'fintrack',
-    title: 'Fintrack (AI-Finances Manager)',
-    description: 'An AI-powered financial management platform to track, analyze, and optimize user spending with receipt scanning and financial advice.',
-    fullDescription: 'Fintrack is an AI-powered financial management platform that helps users track, analyze, and optimize their spending habits. The application features receipt scanning capabilities and provides actionable financial advice through interactive charts and graphs.',
-    tags: ['Next.js', 'Tailwind CSS', 'Shadcn-UI', 'Supabase', 'Prisma'],
-    image: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
-    features: [
-      'Built an AI-powered financial management platform to track, analyze, and optimize user spending',
-      'Integrated AI-powered receipt scanning and provided actionable financial advice through interactive charts and graphs',
-      'Implemented Clerk authentication to ensure secure logins'
-    ],
-    technologies: [
-      'Next.js, Tailwind CSS, Shadcn-UI',
-      'Supabase, Prisma',
-      'Clerk Authentication',
-      'Chart.js for data visualization'
-    ],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com'
-  }
-];
+import { profile, projects } from '@/data/projects';
 
 const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-  
+  const projectIndex = projects.findIndex((p) => p.id === id);
+  const project = projectIndex !== -1 ? projects[projectIndex] : null;
+  const nextProject = project ? projects[(projectIndex + 1) % projects.length] : null;
+
   useEffect(() => {
-    // Simulate fetching project data
-    setTimeout(() => {
-      const foundProject = projectsData.find((p) => p.id === id);
-      setProject(foundProject || null);
-      setLoading(false);
-    }, 300);
+    window.scrollTo(0, 0);
   }, [id]);
-  
-  if (loading) {
-    return (
-      <Layout>
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="animate-pulse">
-            <div className="h-8 w-40 bg-secondary rounded mb-4"></div>
-            <div className="h-24 w-96 bg-secondary/50 rounded"></div>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
-  
+
   if (!project) {
     return (
       <Layout>
-        <div className="min-h-screen flex flex-col items-center justify-center">
-          <h2 className="text-2xl font-bold mb-4">Project Not Found</h2>
-          <p className="text-muted-foreground mb-6">Sorry, the project you're looking for doesn't exist.</p>
-          <Button asChild>
-            <Link to="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Home
-            </Link>
-          </Button>
-        </div>
+        <section className="mx-auto flex min-h-[70vh] max-w-5xl flex-col items-start justify-center px-5 pt-24 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">404</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight">Case study not found</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            The project you&apos;re looking for doesn&apos;t exist or has been moved.
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-flex h-10 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-accent"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to portfolio
+          </Link>
+        </section>
       </Layout>
     );
   }
-  
+
   return (
     <Layout>
-      <section className="pt-24 pb-16">
-        <div className="container mx-auto px-4 md:px-6">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 group"
+      <article className="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+          {/* Back link */}
+          <Link
+            to="/"
+            className="group mb-8 inline-flex min-h-[36px] items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground sm:mb-10"
           >
-            <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform duration-200" />
-            Back to Portfolio
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            All selected work
           </Link>
-          
-          <div className="grid lg:grid-cols-2 gap-12">
-            <div className="space-y-6">
-              <div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-                
-                <h1 className="text-3xl md:text-4xl font-bold tracking-tight animate-fade-in">{project.title}</h1>
-                <p className="text-xl text-muted-foreground mt-4 animate-fade-in animate-delay-1">{project.description}</p>
-              </div>
-              
-              <div className="space-y-6 animate-fade-in animate-delay-2">
-                <div>
-                  <h2 className="text-xl font-semibold mb-3">Project Overview</h2>
-                  <p className="text-muted-foreground">{project.fullDescription}</p>
-                </div>
-                
-                <div>
-                  <h2 className="text-xl font-semibold mb-3">Key Features</h2>
-                  <ul className="space-y-2 list-disc pl-5">
-                    {project.features.map((feature, index) => (
-                      <li key={index} className="text-muted-foreground">{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <div>
-                  <h2 className="text-xl font-semibold mb-3">Technologies Used</h2>
-                  <ul className="space-y-2 list-disc pl-5">
-                    {project.technologies.map((tech, index) => (
-                      <li key={index} className="text-muted-foreground">{tech}</li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <div className="flex flex-wrap gap-4 pt-4">
-                  {project.githubUrl && (
-                    <Button asChild variant="outline">
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2 h-4 w-4" />
-                        View Code
-                      </a>
-                    </Button>
-                  )}
-                  
-                  {project.liveUrl && (
-                    <Button asChild>
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        Live Demo
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
+
+          {/* Header */}
+          <motion.header
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-3xl"
+          >
+            <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+              <span>{project.index}</span>
+              <span className="h-px w-6 bg-border" aria-hidden="true" />
+              <span>{project.category}</span>
             </div>
-            
-            <div className="space-y-6">
-              <Card className="overflow-hidden border-0 shadow-lg animate-fade-in">
-                <div className="aspect-video relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-              </Card>
-              
-              <div className="grid grid-cols-2 gap-4 animate-fade-in animate-delay-2">
-                <Card className="overflow-hidden border shadow-sm">
-                  <CardContent className="p-4">
-                    <h3 className="font-medium mb-1">Type</h3>
-                    <p className="text-sm text-muted-foreground">Full-Stack Web Application</p>
-                  </CardContent>
-                </Card>
-                
-                <Card className="overflow-hidden border shadow-sm">
-                  <CardContent className="p-4">
-                    <h3 className="font-medium mb-1">Timeline</h3>
-                    <p className="text-sm text-muted-foreground">3 months</p>
-                  </CardContent>
-                </Card>
-                
-                <Card className="overflow-hidden border shadow-sm col-span-2">
-                  <CardContent className="p-4">
-                    <h3 className="font-medium mb-1">Role</h3>
-                    <p className="text-sm text-muted-foreground">Full-Stack Developer, UI/UX Designer, Project Lead</p>
-                  </CardContent>
-                </Card>
-              </div>
+
+            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl lg:text-5xl">
+              {project.title}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">
+              {project.summary}
+            </p>
+
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:h-10 sm:w-auto sm:px-4"
+                >
+                  <Github className="h-4 w-4" />
+                  View source code
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <a
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent sm:h-10 sm:w-auto sm:px-4"
+                >
+                  <Github className="h-4 w-4" />
+                  View GitHub profile
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          </motion.header>
+
+          {/* Metadata Strip */}
+          <div className="mt-10 grid grid-cols-1 gap-5 border-y border-border py-5 sm:mt-12 sm:grid-cols-3 sm:gap-6 sm:py-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Role
+              </p>
+              <p className="mt-1 text-sm text-foreground">{project.role}</p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Core AI
+              </p>
+              <p className="mt-1 text-sm text-foreground">{project.coreAi}</p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Category
+              </p>
+              <p className="mt-1 text-sm text-foreground">{project.category}</p>
             </div>
           </div>
+
+          {/* Editorial Case Study Body */}
+          <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-10 sm:space-y-12 lg:col-span-8">
+              <section>
+                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  01 · The Problem
+                </h2>
+                <p className="mt-3 text-sm leading-[1.75] text-foreground/90 sm:mt-4 sm:text-[15px]">
+                  {project.problem}
+                </p>
+              </section>
+
+              <section>
+                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  02 · Product Approach
+                </h2>
+                <p className="mt-3 text-sm leading-[1.75] text-foreground/90 sm:mt-4 sm:text-[15px]">
+                  {project.solution}
+                </p>
+              </section>
+
+              <section>
+                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  03 · AI Workflow &amp; Architecture
+                </h2>
+                <ul className="mt-3 space-y-3 border-l border-border pl-4 sm:mt-4 sm:pl-5">
+                  {project.aiWorkflow.map((item, i) => (
+                    <li key={i} className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                  04 · Key Product Decisions
+                </h2>
+                <ul className="mt-3 space-y-3 border-l border-border pl-4 sm:mt-4 sm:pl-5">
+                  {project.productDecisions.map((item, i) => (
+                    <li key={i} className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            {/* Sidebar */}
+            <aside className="space-y-8 border-t border-border pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  What Shipped
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {project.highlights.map((highlight, i) => (
+                    <li key={i} className="text-sm leading-relaxed text-foreground/85">
+                      — {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t border-border pt-6">
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Stack
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-border bg-card px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          {/* Next Project */}
+          {nextProject && (
+            <div className="mt-16 border-t border-border pt-8 sm:mt-20 sm:pt-10">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Next case study
+              </p>
+              <Link
+                to={`/project/${nextProject.id}`}
+                className="group mt-3 flex items-center justify-between gap-4 py-2"
+              >
+                <div className="min-w-0">
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+                    {nextProject.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{nextProject.subtitle}</p>
+                </div>
+                <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-foreground" />
+              </Link>
+            </div>
+          )}
         </div>
-      </section>
+      </article>
     </Layout>
   );
 };

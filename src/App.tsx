@@ -12,7 +12,7 @@ import { ThemeProvider } from "./components/ThemeProvider";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <ThemeProvider defaultTheme="system" storageKey="rudra-portfolio-theme">
+  <ThemeProvider defaultTheme="dark" storageKey="rudra-portfolio-theme">
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />

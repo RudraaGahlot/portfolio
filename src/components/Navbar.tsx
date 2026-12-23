@@ -1,164 +1,190 @@
-
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Menu, X, FileText } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { profile } from '@/data/projects';
+
+const navLinks = [
+  { name: 'Experience', id: 'experience' },
+  { name: 'Work', id: 'work' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Contact', id: 'contact' },
+];
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 20);
-      
-      // Update active section based on scroll position
-      const sections = ['home', 'projects', 'skills', 'contact'];
-      const sectionElements = sections.map(id => 
-        document.getElementById(id)
-      );
-      
-      // Find the current active section
-      const currentActive = sectionElements.findIndex(element => {
-        if (!element) return false;
-        const rect = element.getBoundingClientRect();
-        return rect.top <= 100 && rect.bottom > 100;
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 12);
+
+      if (location.pathname !== '/') {
+        setActiveSection('');
+        return;
+      }
+
+      const current = [...navLinks].reverse().find((link) => {
+        const el = document.getElementById(link.id);
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top <= 140;
       });
-      
-      if (currentActive !== -1) {
-        setActiveSection(sections[currentActive]);
-      } else if (scrollPosition < 100) {
-        setActiveSection('home');
+
+      setActiveSection(current ? current.id : '');
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+
+    const scrollToEl = () => {
+      const element = document.getElementById(id);
+      if (element) {
+        const top = element.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Projects', path: '/#projects', id: 'projects' },
-    { name: 'Skills', path: '/#skills', id: 'skills' },
-    { name: 'Contact', path: '/#contact', id: 'contact' },
-  ];
-
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: 'smooth'
-      });
-      setActiveSection(id);
-      setIsMobileMenuOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+      window.setTimeout(scrollToEl, 140);
+    } else {
+      scrollToEl();
     }
   };
 
-  const handleResumeClick = () => {
-    // Link to the resume file
-    window.open('/Rudra(resume).pdf', '_blank');
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setIsMobileMenuOpen(false);
+    if (location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 ease-in-out backdrop-blur-md',
-        isScrolled 
-          ? 'bg-white/80 dark:bg-black/80 shadow-sm' 
-          : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        isScrolled || isMobileMenuOpen
+          ? 'bg-background/85 backdrop-blur-md border-b border-border/80'
+          : 'bg-background/0 border-b border-transparent'
       )}
     >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between">
-          <Link 
-            to="/" 
-            className="text-xl font-bold tracking-tighter hover:text-primary transition-colors"
-            onClick={() => setIsMobileMenuOpen(false)}
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <Link
+            to="/"
+            onClick={handleLogoClick}
+            className="flex items-center gap-2.5 text-sm font-medium tracking-tight text-foreground transition-opacity hover:opacity-80"
           >
-            Rudra Gahlot
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card font-mono text-[11px] font-medium">
+              RG
+            </span>
+            <span>{profile.name}</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 cursor-pointer">
+          {/* Tablet & Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7">
             {navLinks.map((link) => (
               <a
-                key={link.name}
-                href={link.path}
-                onClick={(e) => scrollToSection(e, link.id)}
+                key={link.id}
+                href={`/#${link.id}`}
+                onClick={(e) => handleNavClick(e, link.id)}
                 className={cn(
-                  "text-sm font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300",
+                  'text-[13px] transition-colors whitespace-nowrap',
                   activeSection === link.id
-                    ? "text-primary after:w-full"
-                    : "hover:text-primary after:w-0 hover:after:w-full"
+                    ? 'text-foreground font-medium'
+                    : 'text-muted-foreground hover:text-foreground'
                 )}
               >
                 {link.name}
               </a>
             ))}
-            <button
-              onClick={handleResumeClick}
-              className="text-sm font-medium transition-colors flex items-center gap-1.5 hover:text-primary"
+            <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap"
             >
-              <FileText className="h-4 w-4" />
               Resume
-            </button>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
             <ThemeToggle />
           </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-1">
             <ThemeToggle />
             <button
-              className="p-2 focus:outline-none"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              type="button"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
+              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-gray-900 shadow-lg py-4 animate-slide-in">
-          <nav className="flex flex-col space-y-4 container mx-auto px-4">
-            {navLinks.map((link, index) => (
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-border/60 bg-background/95 backdrop-blur-md md:hidden"
+          >
+            <nav className="mx-auto flex max-w-5xl flex-col px-5 py-3 sm:px-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`/#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className={cn(
+                    'flex min-h-[44px] items-center border-b border-border/50 text-sm transition-colors',
+                    activeSection === link.id
+                      ? 'text-foreground font-medium'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {link.name}
+                </a>
+              ))}
               <a
-                key={link.name}
-                href={link.path}
-                className={cn(
-                  "text-sm font-medium p-2 transition-all animate-slide-in animate-fill-both",
-                  activeSection === link.id
-                    ? "text-primary"
-                    : "hover:text-primary"
-                )}
-                style={{ animationDelay: `${index * 50}ms` }}
-                onClick={(e) => scrollToSection(e, link.id)}
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-foreground"
               >
-                {link.name}
+                Resume
+                <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
               </a>
-            ))}
-            <button
-              onClick={handleResumeClick}
-              className="text-sm font-medium p-2 transition-all animate-slide-in animate-fill-both flex items-center gap-1.5 hover:text-primary"
-              style={{ animationDelay: `${navLinks.length * 50}ms` }}
-            >
-              <FileText className="h-4 w-4" />
-              Resume
-            </button>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

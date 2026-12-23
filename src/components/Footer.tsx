@@ -1,53 +1,47 @@
-
 import React from 'react';
-import { cn } from '@/lib/utils';
+import { profile } from '@/data/projects';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="flex flex-col items-center md:items-start space-y-2 mb-4 md:mb-0">
-            <p className="text-sm text-muted-foreground">
-              © {currentYear} Rudra Gahlot. All rights reserved.
-            </p>
-          </div>
-          
-          <div className="flex items-center space-x-4">
-            <a 
-              href="mailto:rudragahlot11@gmail.com" 
-              className={cn(
-                "text-sm text-muted-foreground transition-colors",
-                "hover:text-primary"
-              )}
-            >
-              Email
-            </a>
-            <a 
-              href="https://linkedin.com/in/rudragahlot" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className={cn(
-                "text-sm text-muted-foreground transition-colors",
-                "hover:text-primary"
-              )}
-            >
-              LinkedIn
-            </a>
-            <a 
-              href="https://github.com/RudraaGahlot" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className={cn(
-                "text-sm text-muted-foreground transition-colors",
-                "hover:text-primary"
-              )}
-            >
-              GitHub
-            </a>
-          </div>
+    <footer className="border-t border-border py-7 sm:py-8">
+      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <p className="font-mono text-xs text-muted-foreground">
+          © {currentYear} {profile.name} · {profile.location}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+          <a
+            href={`mailto:${profile.email}`}
+            className="py-0.5 transition-colors hover:text-foreground"
+          >
+            Email
+          </a>
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-0.5 transition-colors hover:text-foreground"
+          >
+            GitHub
+          </a>
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-0.5 transition-colors hover:text-foreground"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-0.5 transition-colors hover:text-foreground"
+          >
+            Resume
+          </a>
         </div>
       </div>
     </footer>

@@ -1,97 +1,82 @@
-
 import React from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { motion } from 'framer-motion';
+import { capabilities, coreStrengths, languages } from '@/data/projects';
 
 const Skills: React.FC = () => {
-  const skillCategories = [
-    { 
-      id: 'languages',
-      name: 'Languages',
-      skills: ['JavaScript', 'TypeScript', 'Java', 'Python', 'C/C++', 'HTML', 'CSS', 'Golang', 'SQL']
-    },
-    { 
-      id: 'frameworks',
-      name: 'Frameworks',
-      skills: ['React.js', 'Node.js', 'Next.js', 'Django', 'Express.js']
-    },
-    { 
-      id: 'tools',
-      name: 'Developer Tools',
-      skills: ['Git', 'Docker', 'GCP', 'AWS', 'Azure', 'VS Code', 'Insomnia', 'Intellij IDEA']
-    },
-    { 
-      id: 'libraries',
-      name: 'Libraries',
-      skills: ['Nextauth.js', 'React-bootstrap', 'Redux']
-    }
-  ];
-
-  const extraActivities = [
-    {
-      title: 'Tech-O-Fun - Technical Fest of my College',
-      description: 'Organized the Tech-O-Fun technical fest at my college, managing events like Blind Coding and LAN gaming. I was responsible for setting up 40+ desktops connected via a server to ensure a smooth and lag-free gaming experience for over 150 students.'
-    },
-    {
-      title: 'Electronic Arts - Software Engineering Virtual Experience Program on Forage',
-      description: 'Completed the Electronic Arts Software Engineering Virtual Experience Program on Forage, where I proposed new features for EA Sports College/Products, created flow diagrams, and implemented code solutions for PC objects. Additionally, I optimized the codebase by introducing improved data structures and fixing bugs.'
-    }
-  ];
-
   return (
-    <section id="skills" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <Badge variant="outline" className="mb-4">
-            Expertise
-          </Badge>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 scroll-animate opacity-0">
-            Skills & Activities
-          </h2>
-          <p className="text-muted-foreground text-lg scroll-animate opacity-0">
-            A comprehensive overview of my technical skills and extracurricular activities.
+    <section id="skills" className="border-t border-border py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col gap-3 sm:mb-14 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Skills &amp; Capabilities
+            </p>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl lg:text-4xl">
+              How I build
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            End-to-end ownership across AI agent workflows, product interfaces, backend systems, and QA reliability.
           </p>
         </div>
 
-        <Tabs defaultValue="languages" className="max-w-4xl mx-auto scroll-animate opacity-0">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8">
-            {skillCategories.map((category) => (
-              <TabsTrigger key={category.id} value={category.id}>
-                {category.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          
-          {skillCategories.map((category) => (
-            <TabsContent key={category.id} value={category.id} className="space-y-4">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                {category.skills.map((skill) => (
-                  <Card key={skill} className="border bg-card/50 backdrop-blur-sm hover:bg-card transition-colors">
-                    <CardContent className="flex items-center justify-center p-6">
-                      <span className="font-medium text-center">{skill}</span>
-                    </CardContent>
-                  </Card>
+        {/* 1 col mobile, 2x2 grid on tablet and desktop */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+          {capabilities.map((cap, idx) => (
+            <motion.div
+              key={cap.index}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-6 sm:p-7"
+            >
+              <div>
+                <span className="font-mono text-xs text-muted-foreground">{cap.index}</span>
+                <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-foreground">
+                  {cap.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {cap.description}
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border/70 pt-5">
+                {cap.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded border border-border/80 bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  >
+                    {tool}
+                  </span>
                 ))}
               </div>
-            </TabsContent>
+            </motion.div>
           ))}
-        </Tabs>
+        </div>
 
-        <div className="mt-16">
-          <h3 className="text-2xl font-bold text-center mb-8 scroll-animate opacity-0">
-            Extracurricular Activities & Certifications
-          </h3>
-          
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {extraActivities.map((activity, index) => (
-              <Card key={index} className="border bg-card/50 backdrop-blur-sm scroll-animate opacity-0">
-                <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-2">{activity.title}</h4>
-                  <p className="text-muted-foreground text-sm">{activity.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+        {/* Languages & Core Strengths */}
+        <div className="mt-8 divide-y divide-border border-y border-border">
+          <div className="flex flex-col gap-2.5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+              Languages
+            </span>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-foreground/85">
+              {languages.map((lang) => (
+                <span key={lang}>{lang}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2.5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+              Core Strengths
+            </span>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
+              {coreStrengths.map((strength) => (
+                <span key={strength}>{strength}</span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
