@@ -69,7 +69,7 @@ const Hero: React.FC = () => {
 
           {/* Headline */}
           <h1 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[62px] lg:leading-[1.06]">
-            Turning ideas into working AI products.
+            Building AI products from idea to shipped.
           </h1>
 
           {/* Subtitle / Role & Summary */}
