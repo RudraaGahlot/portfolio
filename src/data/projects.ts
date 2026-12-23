@@ -9,7 +9,7 @@ export const profile = {
   phoneHref: 'tel:+919310762170',
   resumeUrl: '/Rudra(resume).pdf',
   summary:
-    'AI Product Builder with experience in Generative AI and full-stack development, focused on building AI-powered solutions for real-world user problems — and orchestrating AI agents across planning, testing, and code review.',
+    'AI Product Builder with experience in Generative AI and full-stack development, focused on building AI-powered solutions for real-world user problems — orchestrating AI agents to write code while leading planning, code review, and testing.',
   links: {
     github: 'https://github.com/RudraaGahlot',
     linkedin: 'https://www.linkedin.com/in/rudragahlot/',
@@ -39,7 +39,7 @@ export const experience: ExperienceItem[] = [
       'Built a real-time chat feature letting multiple users and hosts exchange messages instantly without refreshing the page.',
       'Developed the booking system and payment checkout, connecting the user journey from choosing a booking to completing payment.',
       'Built a separate project end to end, taking ownership of the user interface, backend logic, and database integration.',
-      'Orchestrated AI agents across planning, testing, and code review while shipping with Next.js, React, TypeScript, Node.js, and PostgreSQL.',
+      'Orchestrated AI agents to write code while handling planning, code review, and testing, building with Next.js, React, TypeScript, Node.js, and PostgreSQL.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AI Agents'],
   },
